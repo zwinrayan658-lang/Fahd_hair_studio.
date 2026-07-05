@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fahd Hair Studio | Premium Barbershop</title>
+<meta name="description" content="Fahd Hair Studio - Premium barbershop in Morocco. Haircuts, fades, beard grooming and modern styles. Book your appointment online.">
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#0a0a0a;
+color:white;
+}
+
+/* HEADER */
+header{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:radial-gradient(circle,#1a1a1a,#000);
+}
+
+h1{
+font-size:65px;
+background:linear-gradient(90deg,gold,#fff,gold);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:fade 2s ease-in-out;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(-20px);}
+to{opacity:1;}
+}
+
+p{color:#bbb;font-size:18px}
+
+/* BUTTONS */
+.btn{
+padding:14px 22px;
+margin:8px;
+border-radius:30px;
+text-decoration:none;
+font-weight:bold;
+display:inline-block;
+transition:0.3s;
+}
+
+.btn:hover{transform:scale(1.1);}
+
+.green{background:#25D366;color:white;}
+.gold{background:gold;color:black;}
+.pink{background:#E1306C;color:white;}
+.dark{background:#222;color:white;}
+
+/* SECTIONS */
+section{
+padding:70px 20px;
+text-align:center;
+}
+
+h2{
+color:gold;
+font-size:30px;
+margin-bottom:20px;
+}
+
+/* SERVICES */
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:15px;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+padding:20px;
+border-radius:15px;
+border:1px solid rgba(255,215,0,0.3);
+}
+
+/* GALLERY */
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:10px;
+}
+
+.gallery img{
+width:100%;
+height:160px;
+object-fit:cover;
+border-radius:10px;
+cursor:pointer;
+border:2px solid gold;
+transition:0.3s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+/* LIGHTBOX */
+#lightbox{
+position:fixed;
+display:none;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.95);
+justify-content:center;
+align-items:center;
+}
+
+#lightbox img{
+max-width:90%;
+max-height:90%;
+border-radius:10px;
+}
+
+/* REVIEWS */
+.reviews{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:10px;
+}
+
+.review{
+background:#111;
+padding:15px;
+border-radius:10px;
+border:1px solid #333;
+}
+
+/* FORM */
+form{
+display:flex;
+flex-direction:column;
+gap:10px;
+max-width:350px;
+margin:auto;
+}
+
+input,select{
+padding:12px;
+border-radius:10px;
+border:none;
+}
+
+button{
+padding:12px;
+border-radius:10px;
+border:none;
+background:gold;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* MAP */
+iframe{
+width:100%;
+height:260px;
+border-radius:10px;
+}
+
+/* FOOTER */
+footer{
+background:#111;
+padding:20px;
+color:#777;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>Fahd Hair Studio</h1>
+<p>💎 Premium Barbershop • Luxury Cuts • Modern Style</p>
+
+<div>
+<a class="btn green" href="tel:+212621527575">📞 Call</a>
+<a class="btn gold" href="https://wa.me/212621527575">💬 WhatsApp</a>
+<a class="btn pink" href="https://instagram.com/Fahd_hair_studio" target="_blank">📸 Instagram</a>
+</div>
+</header>
+
+<!-- SERVICES -->
+<section>
+<h2>💈 Services & Prices</h2>
+
+<div class="services">
+<div class="card">✂️ Haircut <br><b>50 MAD</b></div>
+<div class="card">🔥 Fade <br><b>60 MAD</b></div>
+<div class="card">🧔 Beard Trim <br><b>40 MAD</b></div>
+<div class="card">💎 Full Style <br><b>100 MAD</b></div>
+</div>
+</section>
+
+<!-- GALLERY -->
+<section>
+<h2>📸 Gallery</h2>
+
+<div class="gallery">
+<img src="1.jpg" onclick="openImg(this)">
+<img src="2.jpg" onclick="openImg(this)">
+<img src="3.jpg" onclick="openImg(this)">
+<img src="4.jpg" onclick="openImg(this)">
+</div>
+</section>
+
+<!-- REVIEWS -->
+<section>
+<h2>⭐ Client Reviews</h2>
+
+<div class="reviews">
+<div class="review">🔥 Best haircut in town!</div>
+<div class="review">💈 Very professional barber</div>
+<div class="review">💎 Clean and modern style</div>
+</div>
+</section>
+
+<!-- BOOKING -->
+<section>
+<h2>📅 Book Appointment</h2>
+
+<form onsubmit="sendWA(); return false;">
+
+<input type="text" id="name" placeholder="Your Name" required>
+
+<select id="service">
+<option>Haircut</option>
+<option>Fade</option>
+<option>Beard Trim</option>
+<option>Full Style</option>
+</select>
+
+<input type="date" id="date" required>
+<input type="time" id="time" required>
+
+<button>Send Booking</button>
+
+</form>
+</section>
+
+<!-- MAP -->
+<section>
+<h2>📍 Location</h2>
+<iframe src="https://www.google.com/maps?q=Tangier&output=embed"></iframe>
+</section>
+
+<footer>
+© 2026 Fahd Hair Studio • Premium Experience
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="closeImg()">
+<img id="lightbox-img">
+</div>
+
+<script>
+function sendWA(){
+let name=document.getElementById("name").value;
+let service=document.getElementById("service").value;
+let date=document.getElementById("date").value;
+let time=document.getElementById("time").value;
+
+let msg=
+`💈 Booking Request:
+👤 ${name}
+✂️ ${service}
+📅 ${date}
+⏰ ${time}`;
+
+window.open("https://wa.me/212621527575?text="+encodeURIComponent(msg));
+}
+
+function openImg(img){
+document.getElementById("lightbox").style.display="flex";
+document.getElementById("lightbox-img").src=img.src;
+}
+
+function closeImg(){
+document.getElementById("lightbox").style.display="none";
+}
+</script>
+
+</body>
+</html>
